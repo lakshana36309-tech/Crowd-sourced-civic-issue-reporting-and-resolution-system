@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin-dashboard">
+
+<div class="page-loader"><div class="spinner"></div></div>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-logo">🏛️</span>
+      CivicConnect
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="active">📊 Dashboard</a>
+      <button onclick="logout()">🚪 Logout</button>
+    </nav>
+    <div class="sidebar-footer">Logged in as Admin<br>Admin Control Panel v1.0</div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="sidebar-toggle btn btn-outline btn-sm">☰</button>
+        <h1>Admin Dashboard</h1>
+      </div>
+      <div class="nav-user">🛡️ <span id="adminGreeting">Admin</span></div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Complaints</div>
+          <div class="stat-value" id="adminTotal">0</div>
+        </div>
+        <div class="stat-card pending">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value" id="adminPending">0</div>
+        </div>
+        <div class="stat-card progress">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value" id="adminProgress">0</div>
+        </div>
+        <div class="stat-card resolved">
+          <div class="stat-label">Resolved</div>
+          <div class="stat-value" id="adminResolved">0</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <input type="text" id="adminSearch" placeholder="🔍 Search by ID, Citizen Name, or Location...">
+        <select id="adminStatusFilter">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select id="adminCategoryFilter">
+          <option value="">All Categories</option>
+          <option value="Road Damage">Road Damage</option>
+          <option value="Garbage">Garbage</option>
+          <option value="Water Leakage">Water Leakage</option>
+          <option value="Street Light">Street Light</option>
+          <option value="Drainage Issue">Drainage Issue</option>
+          <option value="Traffic Signal">Traffic Signal</option>
+          <option value="Public Toilet">Public Toilet</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Citizen Name</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-bottom">© 2026 CivicConnect. Built for academic demonstration purposes only.</div>
+    </footer>
+  </div>
+
+</div>
+
+<!-- Complaint Details / Update Status Modal -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="adminModalTitle">Complaint Details</h3>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <img id="adminModalImage" class="modal-img" alt="Complaint">
+      <div class="detail-row"><span>Citizen Name</span><span id="adminModalCitizen"></span></div>
+      <div class="detail-row"><span>Category</span><span id="adminModalCategory"></span></div>
+      <div class="detail-row"><span>Location</span><span id="adminModalLocation"></span></div>
+      <div class="detail-row"><span>Date</span><span id="adminModalDate"></span></div>
+      <div style="margin-top:14px;">
+        <span style="color:var(--text-muted); font-weight:600; font-size:14px;">Description</span>
+        <p id="adminModalDescription" style="margin-top:6px; font-size:14px;"></p>
+      </div>
+      <div class="form-group mt-16">
+        <label for="adminStatusSelect">Update Status</label>
+        <select id="adminStatusSelect">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline modal-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="adminSaveStatusBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

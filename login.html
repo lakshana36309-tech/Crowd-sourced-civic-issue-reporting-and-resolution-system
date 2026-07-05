@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+<div class="page-loader"><div class="spinner"></div></div>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="brand-logo">🏛️</span>
+      <h2>CivicConnect</h2>
+      <p class="sub">Select your role to continue</p>
+    </div>
+
+    <div class="role-tabs">
+      <button type="button" class="role-tab active" data-role="citizen">👤 Citizen</button>
+      <button type="button" class="role-tab" data-role="admin">🛡️ Admin</button>
+    </div>
+
+    <!-- Citizen Login -->
+    <form id="citizenLoginForm" style="display:block;">
+      <div class="form-group">
+        <label for="citizenName">Your Name</label>
+        <input type="text" id="citizenName" placeholder="e.g. Rahul Sharma" required>
+        <p class="form-hint">Demo login — no password required.</p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Login as Citizen</button>
+    </form>
+
+    <!-- Admin Login -->
+    <form id="adminLoginForm" style="display:none;">
+      <div class="form-group">
+        <label for="adminName">Admin Username</label>
+        <input type="text" id="adminName" placeholder="e.g. Admin" required>
+        <p class="form-hint">Demo login — no password required.</p>
+      </div>
+      <button type="submit" class="btn btn-secondary btn-block">Login as Admin</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;"><a href="index.html" class="text-muted" style="font-size:13px;">← Back to Home</a></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

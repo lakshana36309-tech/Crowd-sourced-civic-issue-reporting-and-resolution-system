@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicConnect — Civic Issue Reporting & Resolution System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="landing">
+
+<div class="page-loader"><div class="spinner"></div></div>
+
+<div class="page-wrap">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🏛️</span>
+        CivicConnect
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Report. Track. Resolve.<br>Building Better Cities Together.</h1>
+      <p>CivicConnect empowers citizens to report public issues like road damage, garbage, and water leakage — and lets local authorities respond, track, and resolve them transparently.</p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn btn-primary">Get Started</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">About the Project</h2>
+      <p class="section-subtitle">A crowd-sourced civic issue reporting and resolution platform built as a college mini project, demonstrating a real-world municipal complaint management workflow.</p>
+      <div class="grid grid-2">
+        <div class="about-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">To bridge the gap between citizens and local governing bodies by providing a simple, transparent platform to report and track civic issues in real time.</p>
+        </div>
+        <div class="about-card">
+          <div class="feature-icon">⚙️</div>
+          <h3>How It Works</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Citizens log complaints with photos and location details. Admins review, categorize, and update the status until the issue is resolved — backed by a real database, so data persists across devices and sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features" style="background:var(--white);">
+    <div class="container">
+      <h2 class="section-title">Key Features</h2>
+      <p class="section-subtitle">Everything needed for a smooth citizen-to-admin complaint resolution workflow.</p>
+      <div class="grid grid-4">
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Easy Reporting</h3>
+          <p>Submit civic issues in seconds with category, location, description and photo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Live Dashboard</h3>
+          <p>Track total, pending, in-progress and resolved complaints at a glance.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Search & Filter</h3>
+          <p>Quickly find complaints by ID, category or status.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Admin Control</h3>
+          <p>Admins can view, update status, and manage all reported complaints.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>Photo Evidence</h3>
+          <p>Attach an image of the issue for clearer context and faster resolution.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Instant Feedback</h3>
+          <p>Toast notifications confirm every action you take, in real time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Fully Responsive</h3>
+          <p>Works seamlessly across desktop, tablet and mobile devices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>Real Backend & Database</h3>
+          <p>A serverless API talks to a Postgres database, so complaints are never lost when you close the tab.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="container">
+      <h2 class="section-title">Ready to make your city better?</h2>
+      <p class="section-subtitle">Login as a Citizen to report an issue, or as an Admin to manage complaints.</p>
+      <a href="login.html" class="btn btn-primary">Login to Continue →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>CivicConnect</h4>
+        <p style="max-width:280px; font-size:14px;">A crowd-sourced civic issue reporting and resolution system — college mini project.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p style="font-size:14px; margin-top:6px;"><a href="index.html">Home</a></p>
+        <p style="font-size:14px; margin-top:6px;"><a href="login.html">Login</a></p>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <p style="font-size:14px; margin-top:6px;">Road Damage, Garbage, Water Leakage, Street Light &amp; more</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 CivicConnect. Built for academic demonstration purposes only.</div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

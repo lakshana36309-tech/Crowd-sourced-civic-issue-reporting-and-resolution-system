@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Issue — CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="report-issue">
+
+<div class="page-loader"><div class="spinner"></div></div>
+
+<div class="page-wrap">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🏛️</span>
+        CivicConnect
+      </div>
+      <nav class="nav-links">
+        <div class="nav-user">👤 <span id="userGreeting">Citizen</span></div>
+        <a href="citizen-dashboard.html">Dashboard</a>
+        <a href="report-issue.html" class="active">Report Issue</a>
+        <a href="my-complaints.html">My Complaints</a>
+        <button onclick="logout()">Logout</button>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="main-content" style="max-width:700px;">
+
+    <div class="section-heading">
+      <h2>📝 Report a Civic Issue</h2>
+    </div>
+
+    <form id="reportForm" class="login-card" style="max-width:none; box-shadow:var(--shadow-sm);">
+
+      <div class="form-group">
+        <label for="citizenNameInput">Citizen Name *</label>
+        <input type="text" id="citizenNameInput" required>
+      </div>
+
+      <div class="form-group">
+        <label for="categorySelect">Issue Category *</label>
+        <select id="categorySelect" required>
+          <option value="" disabled selected>Select a category</option>
+          <option value="Road Damage">Road Damage</option>
+          <option value="Garbage">Garbage</option>
+          <option value="Water Leakage">Water Leakage</option>
+          <option value="Street Light">Street Light</option>
+          <option value="Drainage Issue">Drainage Issue</option>
+          <option value="Traffic Signal">Traffic Signal</option>
+          <option value="Public Toilet">Public Toilet</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="locationInput">Location *</label>
+        <input type="text" id="locationInput" placeholder="e.g. MG Road, Near City Mall" required>
+      </div>
+
+      <div class="form-group">
+        <label for="descriptionInput">Description *</label>
+        <textarea id="descriptionInput" placeholder="Describe the issue in detail..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Image (optional preview only)</label>
+        <div class="upload-box" id="uploadBox">
+          <div id="uploadText">
+            <div style="font-size:32px;">📷</div>
+            <p>Click to upload a photo of the issue</p>
+          </div>
+          <img id="imagePreview" alt="Preview">
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display:none;">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Submit Complaint</button>
+    </form>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom">© 2026 CivicConnect. Built for academic demonstration purposes only.</div>
+  </footer>
+
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box" style="max-width:400px; text-align:center;">
+    <div class="modal-body">
+      <div style="font-size:52px; margin-bottom:8px;">✅</div>
+      <h3>Complaint Submitted!</h3>
+      <p class="text-muted" style="margin-top:8px;">Your complaint ID is</p>
+      <p style="font-size:22px; font-weight:800; color:var(--primary); margin:8px 0 20px;" id="successComplaintId">CMP001</p>
+      <div style="display:flex; gap:10px;">
+        <a href="my-complaints.html" class="btn btn-primary btn-block">View My Complaints</a>
+        <button class="btn btn-outline btn-block" onclick="document.getElementById('successModal').classList.remove('show')">Report Another</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

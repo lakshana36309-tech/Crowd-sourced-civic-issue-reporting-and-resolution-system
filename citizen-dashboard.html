@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizen Dashboard — CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="citizen-dashboard">
+
+<div class="page-loader"><div class="spinner"></div></div>
+
+<div class="page-wrap">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🏛️</span>
+        CivicConnect
+      </div>
+      <nav class="nav-links">
+        <div class="nav-user">👤 <span id="userGreeting">Citizen</span></div>
+        <a href="citizen-dashboard.html" class="active">Dashboard</a>
+        <a href="report-issue.html">Report Issue</a>
+        <a href="my-complaints.html">My Complaints</a>
+        <button onclick="logout()">Logout</button>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Welcome Card -->
+    <div class="welcome-card">
+      <div>
+        <h2>Welcome back, <span id="welcomeName">Citizen</span> 👋</h2>
+        <p>Track your civic issue reports and help improve your community.</p>
+      </div>
+      <a href="report-issue.html" class="btn btn-secondary">+ Report New Issue</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Complaints</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="statPending">0</div>
+      </div>
+      <div class="stat-card progress">
+        <div class="stat-label">In Progress</div>
+        <div class="stat-value" id="statProgress">0</div>
+      </div>
+      <div class="stat-card resolved">
+        <div class="stat-label">Resolved</div>
+        <div class="stat-value" id="statResolved">0</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-row">
+      <a href="report-issue.html" class="btn btn-primary">📝 Report New Issue</a>
+      <a href="my-complaints.html" class="btn btn-outline">📂 My Complaints</a>
+      <button class="btn btn-outline" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <!-- Recent Complaints -->
+    <section style="margin-top:36px;">
+      <div class="section-heading">
+        <h2>Recent Complaints</h2>
+        <a href="my-complaints.html" class="text-muted" style="font-size:14px; font-weight:600;">View All →</a>
+      </div>
+      <div class="complaints-grid" id="recentComplaints"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom">© 2026 CivicConnect. Built for academic demonstration purposes only.</div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

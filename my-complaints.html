@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Complaints — CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="my-complaints">
+
+<div class="page-loader"><div class="spinner"></div></div>
+
+<div class="page-wrap">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🏛️</span>
+        CivicConnect
+      </div>
+      <nav class="nav-links">
+        <div class="nav-user">👤 <span id="userGreeting">Citizen</span></div>
+        <a href="citizen-dashboard.html">Dashboard</a>
+        <a href="report-issue.html">Report Issue</a>
+        <a href="my-complaints.html" class="active">My Complaints</a>
+        <button onclick="logout()">Logout</button>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="section-heading">
+      <h2>📂 My Complaints</h2>
+      <a href="report-issue.html" class="btn btn-primary btn-sm">+ Report New Issue</a>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="🔍 Search by Complaint ID or Category...">
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Road Damage">Road Damage</option>
+        <option value="Garbage">Garbage</option>
+        <option value="Water Leakage">Water Leakage</option>
+        <option value="Street Light">Street Light</option>
+        <option value="Drainage Issue">Drainage Issue</option>
+        <option value="Traffic Signal">Traffic Signal</option>
+        <option value="Public Toilet">Public Toilet</option>
+        <option value="Others">Others</option>
+      </select>
+    </div>
+
+    <!-- Complaints Grid -->
+    <div class="complaints-grid" id="complaintsGrid"></div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom">© 2026 CivicConnect. Built for academic demonstration purposes only.</div>
+  </footer>
+
+</div>
+
+<!-- View Details Modal -->
+<div class="modal-overlay" id="viewModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="viewModalTitle">Complaint Details</h3>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <img id="viewImage" class="modal-img" alt="Complaint">
+      <div class="detail-row"><span>Citizen Name</span><span id="viewCitizenName"></span></div>
+      <div class="detail-row"><span>Category</span><span id="viewCategory"></span></div>
+      <div class="detail-row"><span>Location</span><span id="viewLocation"></span></div>
+      <div class="detail-row"><span>Date</span><span id="viewDate"></span></div>
+      <div class="detail-row"><span>Status</span><span id="viewStatus" class="badge"></span></div>
+      <div style="margin-top:14px;">
+        <span style="color:var(--text-muted); font-weight:600; font-size:14px;">Description</span>
+        <p id="viewDescription" style="margin-top:6px; font-size:14px;"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline modal-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
